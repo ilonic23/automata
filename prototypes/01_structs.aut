@@ -1,0 +1,37 @@
+// 01 - Structs in Automata.
+// Ilonic December, 2026
+
+#require("std.str")
+#require("os.stdio.macros")
+
+struct Person
+{
+    uint _age; // public field
+    str _name; // an owned string
+    str _surname;
+    enum { MALE, FEMALE, OTHER } _gender;
+}
+
+// a procedure on the struct
+void Person:print() {
+    println(this.name, " ", this.surname, " of age ", this.age,
+	    " of gender ", stringof(this.gender));
+    // stringof is a compile-time operator which returns a *non*-owned
+    // string (char *), the string contains the constant name,
+    // we can't use stringof on an integer for example.
+}
+// it will actually be compiled to something like:
+// void _Person_print(Person this)
+// so basically it's syntactic sugar and we can just do regular C-style struct
+// methods.
+
+void Person:grow() {
+    println(this.name, " grew up to ", ++this.age, "!");
+}
+
+int _main() {
+    Person p = Person { 19, str:from("Evelyn"), str:from("Snow"), FEMALE };
+    p:print(); // Evelyn Snow of age 19 of gender FEMALE
+    p:grow(); // Evelyn grew up to 20!
+    ret 0;
+}
