@@ -1,0 +1,9 @@
+// 00 - Hello World in Automata.
+// Ilonic - December, 2026
+
+#require("os.stdio.macros")
+
+int _main() { // the main function should be public. that's why we use _
+    println("Hello, World!");
+    ret 0;
+}
