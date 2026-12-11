@@ -1,0 +1,49 @@
+// 02 - Heap in Automata.
+// Ilonic - December, 2026
+
+struct Duo {
+    int _a;
+    int _b;
+}
+
+#require("os.heap")
+
+// This is basic heap usage. It's all nice and easy, like in C.
+
+int _main() {
+    Duo *x = alloc(sizeof(Duo)); // allocates zeroed memory with size of Duo.
+    if (!x) // or in other words x == nil
+	ret 1;
+    x.a = 5;
+    x.b = 6;
+    modify(x);
+    #assert(x.a+x.b == 12);
+    free(x);
+    ret 0;
+}
+
+void modify(Duo *d) {
+    ++d.a;
+}
+
+// now let's imagine that we're in a freestanding environment.
+
+#require("std.heap") // btw if we'll include it both from os and std, we'll get
+		     // a compile time error.
+
+glob std_heap heap; // std.heap expects us to have a global heap
+		    // variable to work.
+
+int _main2() {
+    std_heap:init(&heap, 0x8000, 0x100000); // initiate the heap
+    // heap pointer, starting address, available size.
+    Duo *x = alloc(sizeof(Duo)); // now we can use it like os.heap!
+    x.a = 5;
+    x.b = 6;
+    modify(x);
+    #assert(x.a+x.b == 12); // asserting in a freestanding environment like that
+			    // is pretty dangerous and can cause UB. this is
+			    // just for hypothetical meaning.
+    free(x);
+    ret 0;
+}
