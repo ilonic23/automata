@@ -1,0 +1,62 @@
+// 03 - Advanced Heap in Automata.
+// Ilonic - December, 2026
+
+// This is the more preferred way of using the heap.
+
+#require("os.heap")
+#require("std.random.pseudo");
+
+void example1() {
+    int *resource = alloc(sizeof(int));
+    defer free(resource); // defer will move the cleanup (freeing)
+			  // to the return of the function.
+    
+    int random = pseudo:getBetween(0, 10);
+    if (random > 4) {
+	ret; // `resource` will be freed right before the return.
+    }
+    // else
+    /* `resource` will be freed at the final return. (because the function
+						      returns void, we don't
+						      specify it)
+    */
+}
+
+void foo(int *x) {
+    if (*x == 11)
+	free(x); // Compile-time error! The compiler will usually track the heap
+		 // allocations to help us prevent UB.
+}
+
+void example2() {
+    int *res = alloc(sizeof(int));
+    defer free(res);
+
+    *res = 22 - 11;
+    foo(res);
+}
+
+#require("std.rc");
+
+void bar(Rc(int) *x) {
+    Rc(int) res = x:clone(); // x:count() is now 2.
+    // now the behavior is safe
+    if (*res == 11)
+	res:release();
+
+    // If we won't release after cloning, the compiler will error.
+    res:release();
+}
+
+void example3() {
+    // TODO: How to define Generics??
+    Rc(int) res = Rc(int):new(); // res:count() is now 1.
+    defer res:release();
+
+    *res = 22 - 11;
+    foo(res);
+}
+
+int _main() {
+    ret 0;
+}
