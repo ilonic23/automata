@@ -1,0 +1,17 @@
+// 04 - Conditions in Automata
+// Ilonic - December, 2026
+
+#require("os.stdio.macros")
+#require("std.string") // for the str type
+
+int _main() {
+    print("Do you like rain? ");
+    str input = readln():trim(); // trim the \n and probably \r symbols out of the end.
+    if input == "yes" then // then is for a one-line instruction after if
+	println("Cool!");
+    else if input == "no" then
+	println("Okay.");
+    else // after else we don't need then for a one liner
+	println("I didn't quite get you. Answer yes or no please.");
+    ret 0;
+}
