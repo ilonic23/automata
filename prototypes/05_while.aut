@@ -1,0 +1,34 @@
+// 05 - While Loop in Automata
+// Ilonic - December, 2026
+
+#require("os.stdio.macros")
+#require("std.random.pseudo")
+#require("std.string")
+
+opt int guess() {
+
+    print("Your guess: ");
+    str guess = readln():trim();
+    opt int g = int:from(guess); // accepts a char * (str is being casted)
+				 // and returns an *optional* integer
+    ret g;
+}
+
+int _main() {
+    immut int guessee = pseudo:getBetween(0, 100); // like a const, but we set
+						   // value at runtime.
+    println("Guessing game! Guess a number between 0 to 100");
+    opt int guess = guess();
+    while 1 { // an infinite while loop.
+	while g!? { // if guess() returned none (failed parsing the string)
+	    println("Invalid number! Do another guess.");
+	    guess = guess();
+	    if g? { // if returned an integer
+		if g < 0 || g > 99 then
+		    continue; // return to the start of the current while loop
+		else break; // break from the current while loop.
+	    }
+	}
+
+    }
+}
