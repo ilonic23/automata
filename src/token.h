@@ -11,7 +11,8 @@
     X(LBRACK),       \
     X(RBRACK),       \
     X(SLIT),         \
-    X(NLIT),         \
+    X(ILIT),         \
+    X(FLIT),         \
     X(COLON),        \
     X(SEMI),	     \
     X(EXCL),	     \
@@ -27,7 +28,7 @@
     X(LT),           \
     X(LTE),          \
     X(AMPER),        \
-    X(EOF),
+    X(END),
 
 enum token_type { TOKEN_TYPE(AS_ENUM) };
 
@@ -36,4 +37,4 @@ typedef struct {
     char *value;
 } token_t;
 
-#endif
+#endif // TOKEN_H

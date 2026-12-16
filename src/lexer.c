@@ -1,8 +1,10 @@
-#include <lexer.h>
 #include <string.h>
-#include <token.h>
 #include <stdlib.h>
+#include <ctype.h>
+
 #include <log.h>
+#include <token.h>
+#include <lexer.h>
 #include "../nob.h"
 
 void lexer_new(lexer_t *l, const char *src) {
@@ -15,7 +17,7 @@ void lexer_free(lexer_t *l) {
 }
 
 static inline int at_end(lexer_t *l) {
-    return l->cur > l->len;
+    return l->cur >= l->len;
 }
 
 static inline char advance(lexer_t *l) {
@@ -26,11 +28,9 @@ static inline void add_token_empty(lexer_t *l, enum token_type type) {
     nob_da_append(&l->tokens, ((token_t){.type = type, .value = NULL}));
 }
 
-static inline void add_token(lexer_t *l, enum token_type type) {
-    size_t len = l->cur-l->start;
-    char *str = calloc(1, len+1);
-    memcpy(str, l->src + l->start, len);
-    nob_da_append(&l->tokens, ((token_t){.type = type, .value = str}));
+static inline void add_token(lexer_t *l, enum token_type type,
+			     char *value) {
+    nob_da_append(&l->tokens, ((token_t){.type = type, .value = value}));
 }
 
 static inline int expect(lexer_t *l, char expected) {
@@ -46,6 +46,57 @@ static inline char peek(lexer_t *l) {
     return l->src[l->cur];
 }
 
+static inline char peek_next(lexer_t *l) {
+    if (l->cur + 1 >= l->len) return '\0';
+    return l->src[l->cur+1];
+}
+
+// TODO: Escape sequences support
+static inline void consume_string(lexer_t *l) {
+    while (peek(l) != '"' && !at_end(l)) {
+	if (peek(l) == '\n')
+	    ++l->line;
+	advance(l);
+    }	
+    if (at_end(l)) {
+	log_msg("LEXER", ERR, "Unterminated string.");
+	++l->err;
+	return;
+    }
+    
+    advance(l); // consume the closing '"'
+    size_t len = l->cur-1 - (l->start+1);
+    char *str = calloc(1, len+1);
+    memcpy(str, l->src + l->start+1, len);
+    add_token(l, SLIT, str);
+}
+
+static inline void consume_number(lexer_t *l) {
+    while (isdigit(peek(l))) advance(l);
+    enum token_type type = ILIT;
+
+    if (peek(l) == '.' && isdigit(peek_next(l))) {
+	type = FLIT;
+	advance(l);
+	while (isdigit(peek(l))) advance(l);
+    }
+    
+    size_t len = l->cur - l->start;
+    char *num = calloc(1, len+1);
+    memcpy(num, l->src + l->start, len);
+    add_token(l, type, num);
+}
+
+static inline void consume_id(lexer_t *l) {
+    while (isalnum(peek(l)) || peek(l) == '_') advance(l);
+    
+    size_t len = l->cur - l->start;
+    char *id = calloc(1, len+1);
+    memcpy(id, l->src + l->start, len);
+    add_token(l, ID, id);
+}
+
+// TODO: +=, -=, *=, /=
 static void scan_token(lexer_t *l) {
     char c = advance(l);
     switch (c) {
@@ -77,9 +128,17 @@ static void scan_token(lexer_t *l) {
 	
 	case '\n': ++l->line; break;
 
+	case '"': consume_string(l); break;
+
 	default:
-	    log_msg("LEXER", ERR, "Unexpected character:", "'%c'", c);
-	    l->err += 1;
+	    if (isdigit(c))
+		consume_number(l);
+	    else if (isalnum(c) || c == '_')
+		consume_id(l);
+	    else {
+		log_msg("LEXER", ERR, "Unexpected character: '%c' '%d'.", c, c);
+		++l->err;
+	    }
 	    break;
     }
 }
@@ -89,5 +148,5 @@ void lexer_scan_tokens(lexer_t *l) {
 	l->start = l->cur;
 	scan_token(l);
     }
-    add_token_empty(l, EOF);
+    add_token_empty(l, END);
 }

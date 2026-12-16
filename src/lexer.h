@@ -22,5 +22,6 @@ typedef struct {
 
 void lexer_new(lexer_t *l, const char *src);
 void lexer_free(lexer_t *l);
+void lexer_scan_tokens(lexer_t *l);
 
 #endif
