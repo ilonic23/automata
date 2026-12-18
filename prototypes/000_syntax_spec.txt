@@ -1,0 +1,52 @@
+Ilonic - December, 2026
+
+This one mostly uses EBNF, though a little modified.
+https://wikipedia.org/wiki/EBNF
+
+Let me first describe the exact notation with all the modifications.
+
+________________________________________________________________________________
+| Usage         | Notation | Meaning                                           |
+|---------------|----------|---------------------------------------------------|
+| definition    | =        | definition of some kind of expression.            |
+|---------------|----------|---------------------------------------------------|
+| concatenation | ,        | two expressions shall come together.              |
+|---------------|----------|---------------------------------------------------|
+| termination   | ;        | end of the definition.                            |
+|---------------|----------|---------------------------------------------------|
+| alternation   | |        | if a definition can be more than one expression.  |
+|---------------|----------|---------------------------------------------------|
+| optional      | ?...     | when an expression can occur never or once.       |
+|---------------|----------|---------------------------------------------------|
+| repetition    | *...     | when an expression can occur never or more.       |
+|---------------|----------|---------------------------------------------------|
+| repetition+   | +...     | when an expression has to occur atleast once or   |
+|               |          | more.                                             |
+|---------------|----------|---------------------------------------------------|
+| grouping      | (...)    | treat a group as an expression.                   |
+|---------------|----------|---------------------------------------------------|
+| terminal      | "..."    | or all CAPITALIZED letters if it can vary.        |
+|               |          | An actual expression or literal. like a "word"    |
+|---------------|----------|---------------------------------------------------|
+| comment       | $...$    | a comment. say anything you want between the $$.  |
+|------------------------------------------------------------------------------|
+
+With the help of that notation we'll explain the possible syntax of the
+language. In each "stage" you will see how the language evolves and will allow
+to implement more complex constructions in it.
+
+Stage 0:
+
+expression = literal | unary | binary | grouping ;
+
+literal  = ILIT | FLIT | STRING ; $ refer to src/token.h $
+unary    = ?( "-" | "!" ), expression ;
+binary   = expression, operator, expression ;
+grouping = "(" expression ")" ;
+
+operator = "==" | "!=" | "<" | "<=" | ">" | ">=" | "+" | "-" | "*" | "/" ;
+
+At this stage, the language allows syntax expressions like these:
+4-(6*3) <= 0 == 1
+All the comparison expressions return 1 as true, 0 as false. Why invent
+booleans when it's just 1 or 0?
