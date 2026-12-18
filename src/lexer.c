@@ -1,11 +1,11 @@
 #include <string.h>
-#include <stdlib.h>
 #include <ctype.h>
 
 #include <log.h>
 #include <token.h>
 #include <lexer.h>
 #include "../nob.h"
+#include "str.h"
 
 void lexer_new(lexer_t *l, const char *src) {
     l->src = src;
@@ -25,11 +25,11 @@ static inline char advance(lexer_t *l) {
 }
 
 static inline void add_token_empty(lexer_t *l, enum token_type type) {
-    nob_da_append(&l->tokens, ((token_t){.type = type, .value = NULL}));
+    nob_da_append(&l->tokens, ((token_t){.type = type, .value = STRNULL}));
 }
 
 static inline void add_token(lexer_t *l, enum token_type type,
-			     char *value) {
+			     str value) {
     nob_da_append(&l->tokens, ((token_t){.type = type, .value = value}));
 }
 
@@ -65,10 +65,7 @@ static inline void consume_string(lexer_t *l) {
     }
     
     advance(l); // consume the closing '"'
-    size_t len = l->cur-1 - (l->start+1);
-    char *str = calloc(1, len+1);
-    memcpy(str, l->src + l->start+1, len);
-    add_token(l, SLIT, str);
+    add_token(l, SLIT, subcstr(l->src, l->start+1, l->cur-1));
 }
 
 static inline void consume_number(lexer_t *l) {
@@ -81,19 +78,14 @@ static inline void consume_number(lexer_t *l) {
 	while (isdigit(peek(l))) advance(l);
     }
     
-    size_t len = l->cur - l->start;
-    char *num = calloc(1, len+1);
-    memcpy(num, l->src + l->start, len);
-    add_token(l, type, num);
+    add_token(l, type, subcstr(l->src, l->start, l->cur));
 }
 
+// TODO: Convert keywords to their type.
 static inline void consume_id(lexer_t *l) {
     while (isalnum(peek(l)) || peek(l) == '_') advance(l);
-    
-    size_t len = l->cur - l->start;
-    char *id = calloc(1, len+1);
-    memcpy(id, l->src + l->start, len);
-    add_token(l, ID, id);
+   
+    add_token(l, ID, subcstr(l->src, l->start, l->cur));
 }
 
 // TODO: +=, -=, *=, /=

@@ -2,6 +2,7 @@
 #define TOKEN_H
 
 #include <enum_helper.h>
+#include <str.h>
 
 #define TOKEN_TYPE(X)\
     X(ID),           \
@@ -34,7 +35,9 @@ enum token_type { TOKEN_TYPE(AS_ENUM) };
 
 typedef struct {
     enum token_type type;
-    char *value;
+    str value;
 } token_t;
+
+str ttype_fmt(token_t t);
 
 #endif // TOKEN_H
