@@ -8,9 +8,9 @@
 #include <str.h>
 
 #define LITERAL_TYPE(X) \
-    X(STRING_LITERAL),  \
-    X(INTEGER_LITERAL), \
-    X(FLOAT_LITERAL),   \
+    X(STRING_LITERAL)  \
+    X(INTEGER_LITERAL) \
+    X(FLOAT_LITERAL)   \
 
 enum literal_type { LITERAL_TYPE(AS_ENUM) };
 

@@ -6,7 +6,10 @@
 
 typedef struct {
     void *key;
-    void *value; // can automatically be either an integer or a pointer.
+    union {
+	void *ptr; // can automatically be either an integer or a pointer.
+	int num;
+    };
     uint64_t hash;
 } hm_pair_t;
 
@@ -16,6 +19,6 @@ typedef struct {
     size_t     capacity;
 } hm_pair_da;
 
-typedef hm_pair_da *hashmap;
+typedef hm_pair_da hashmap;
 
 #endif // HASHMAP_H

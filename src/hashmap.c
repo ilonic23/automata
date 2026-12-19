@@ -32,10 +32,10 @@ hashmap hashmap_from(hm_pair_t *pairs, size_t len) {
     hashmap map = {0};
     for (size_t i = 0; i < len; ++i) {
 	hm_pair_t p = {.key = pairs[i].key,
-		       .value = pairs[i].value,
+		       .ptr = pairs[i].ptr,
 		       .hash = hash_s((const char *)pairs[i].key)
 		      };
-	nob_da_append(map, p);
+	nob_da_append(&map, p);
     }
     return map;
 }

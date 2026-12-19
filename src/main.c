@@ -1,10 +1,11 @@
 #include <stdio.h>
+#define NOB_IMPLEMENTATION
+#include "../nob.h"
 #include <log.h>
 #include <token.h>
 #include <lexer.h>
 #include <str.h>
 #include <expr.h>
-#include "../nob.h"
 
 int main() {
     /*const char *src = "\"asvfghasdkfkasd\\n\"432 123.123 abc_de _fghi // hello :D\n"
@@ -36,6 +37,3 @@ int main() {
     printf("%.*s\n", strfmt(s));
     return 0;
 }
-
-#define NOB_IMPLEMENTATION
-#include "../nob.h"

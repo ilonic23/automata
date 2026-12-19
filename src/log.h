@@ -4,11 +4,11 @@
 #include <enum_helper.h>
 
 #define LOG_LEVEL(X)\
-    X(PANIC),       \
-    X(ERR),       \
-    X(WRN),        \
-    X(INF),        \
-    X(DBG),
+    X(PANIC)       \
+    X(ERR)       \
+    X(WRN)        \
+    X(INF)        \
+    X(DBG)
 
 enum log_level { LOG_LEVEL(AS_ENUM) };
 

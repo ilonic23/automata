@@ -6,10 +6,10 @@
 #include <literal.h>
 
 #define EXPR_TYPE(X)\
-    X(BINARY_EXPR), \
-    X(GROUP_EXPR),  \
-    X(LITERAL_EXPR),\
-    X(UNARY_EXPR),  
+    X(BINARY_EXPR) \
+    X(GROUP_EXPR)  \
+    X(LITERAL_EXPR)\
+    X(UNARY_EXPR)  
 
 enum expr_type { EXPR_TYPE(AS_ENUM) };
 
