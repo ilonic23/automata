@@ -81,7 +81,6 @@ static inline void consume_number(lexer_t *l) {
     add_token(l, type, subcstr(l->src, l->start, l->cur));
 }
 
-// TODO: Convert keywords to their type.
 static inline void consume_id(lexer_t *l) {
     while (isalnum(peek(l)) || peek(l) == '_') advance(l);
     
@@ -90,7 +89,6 @@ static inline void consume_id(lexer_t *l) {
     char *p = sub;
     for (size_t i = l->start; i < l->cur; ++i)
 	*p++ = toupper(l->src[i]);
-    //memcpy(sub, l->src + l->start, len);
     int type = token_from(sub);
     if (type < 0)
 	add_token(l, ID, subcstr(l->src, l->start, l->cur));
