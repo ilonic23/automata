@@ -84,8 +84,18 @@ static inline void consume_number(lexer_t *l) {
 // TODO: Convert keywords to their type.
 static inline void consume_id(lexer_t *l) {
     while (isalnum(peek(l)) || peek(l) == '_') advance(l);
-   
-    add_token(l, ID, subcstr(l->src, l->start, l->cur));
+    
+    size_t len = l->cur-l->start;
+    char *sub = calloc(len+1, 1);
+    char *p = sub;
+    for (size_t i = l->start; i < l->cur; ++i)
+	*p++ = toupper(l->src[i]);
+    //memcpy(sub, l->src + l->start, len);
+    int type = token_from(sub);
+    if (type < 0)
+	add_token(l, ID, subcstr(l->src, l->start, l->cur));
+    else add_token(l, type, subcstr(l->src, l->start, l->cur));
+    free(sub);
 }
 
 // TODO: +=, -=, *=, /=

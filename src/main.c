@@ -8,7 +8,8 @@
 #include <expr.h>
 
 int main() {
-    /*const char *src = "\"asvfghasdkfkasd\\n\"432 123.123 abc_de _fghi // hello :D\n"
+    /*const char *src = "\"asvfghasdkfkasd\\n\"432 123.123 abc_de _fghi "
+                      "void int// hello :D\n"
 		      "(( )){}\n"
 		      "!*+-/=<> <= ==\n";
     lexer_t l = {0};

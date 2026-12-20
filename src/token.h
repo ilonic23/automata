@@ -29,6 +29,8 @@
     X(LT)           \
     X(LTE)          \
     X(AMPER)        \
+    X(VOID)	    \
+    X(INT)          \
     X(END)
 
 enum token_type { TOKEN_TYPE(AS_ENUM) };
