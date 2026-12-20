@@ -38,6 +38,10 @@ typedef struct expr {
 } expr_t;
 
 expr_t *expr_new(enum expr_type type);
+expr_t *expr_bin_new(expr_t *lvalue, token_t operator, expr_t *rvalue);
+expr_t *expr_unr_new(token_t operator, expr_t *rvalue);
+expr_t *expr_lit_new(literal_t l);
+expr_t *expr_grp_new(expr_t *expr);
 void expr_free(expr_t *e);
 str expr_fmt(const expr_t *e);
 

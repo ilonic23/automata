@@ -5,12 +5,14 @@
 #include <stdlib.h>
 
 #include <enum_helper.h>
+#include <token.h>
 #include <str.h>
 
 #define LITERAL_TYPE(X) \
-    X(STRING_LITERAL)  \
-    X(INTEGER_LITERAL) \
-    X(FLOAT_LITERAL)   \
+    X(STRING_LITERAL)  	\
+    X(INTEGER_LITERAL) 	\
+    X(FLOAT_LITERAL)   	\
+    X(INVALID_LITERAL)
 
 enum literal_type { LITERAL_TYPE(AS_ENUM) };
 
@@ -39,6 +41,15 @@ static inline literal_t literal_frac_from(str s) {
     memcpy(temp, s.src, s.len);
     double r = strtod(temp, NULL);
     return (literal_t){ .type = FLOAT_LITERAL, .fraction = r };
+}
+
+static inline literal_t literal_token_from(token_t t) {
+    switch (t.type) {
+	case ILIT: return literal_int_from(t.value);          break;
+	case FLIT: return literal_frac_from(t.value);         break;
+	case SLIT: return literal_str_from(t.value);  	      break;
+	default: return (literal_t){.type = INVALID_LITERAL}; break;
+    }
 }
 
 str literal_fmt(const literal_t *l);

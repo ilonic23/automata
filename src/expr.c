@@ -13,6 +13,33 @@ expr_t *expr_new(enum expr_type type) {
     return e;
 }
 
+expr_t *expr_bin_new(expr_t *lvalue, token_t operator, expr_t *rvalue) {
+    expr_t *e = expr_new(BINARY_EXPR);
+    e->binary.lvalue = lvalue;
+    e->binary.operator = operator;
+    e->binary.rvalue = rvalue;
+    return e;
+}
+
+expr_t *expr_unr_new(token_t operator, expr_t *rvalue) {
+    expr_t *e = expr_new(UNARY_EXPR);
+    e->unary.operator = operator;
+    e->unary.rvalue = rvalue;
+    return e;
+}
+
+expr_t *expr_lit_new(literal_t l) {
+    expr_t *e = expr_new(LITERAL_EXPR);
+    e->literal.literal = l;
+    return e;
+}
+
+expr_t *expr_grp_new(expr_t *expr) {
+    expr_t *e = expr_new(GROUP_EXPR);
+    e->group.expr = expr;
+    return e;
+}
+
 void expr_free(expr_t *e) {
     free(e);
 }

@@ -2,7 +2,6 @@
 #define TOKEN_H
 
 #include <enum_helper.h>
-#include <string.h>
 #include <str.h>
 
 #define TOKEN_TYPE(X)\
@@ -16,8 +15,8 @@
     X(ILIT)         \
     X(FLIT)         \
     X(COLON)        \
-    X(SEMI)	     \
-    X(EXCL)	     \
+    X(SEMI)	    \
+    X(EXCL)	    \
     X(PLUS)         \
     X(MINUS)        \
     X(AST)          \
