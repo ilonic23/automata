@@ -58,9 +58,9 @@ static void error(token_t t, const char *msg) {
 }
 
 static token_t consume(parser_t *p, enum token_type t, const char *msg) {
-    if (check(p, t)) return advance(p);
-    error(peek(p), msg);
-    return (token_t){.type = EOF, .value = STRNULL};
+    if (!check(p, t)) 
+	error(peek(p), msg);
+    return advance(p);
 }
 
 // ------------------------------------
@@ -82,6 +82,8 @@ static inline expr_t *primary(parser_t *p) {
 	consume(p, RPAREN, "Expected ')' after expression");
 	return expr_grp_new(expr);
     }
+    error(peek(p), "Expected expression.");
+    return expr_lit_new(literal_int_from(fromcstr("0")));
 }
 
 static inline expr_t *unary(parser_t *p) {
@@ -149,4 +151,8 @@ static inline expr_t *equality(parser_t *p) {
 
 static expr_t *expression(parser_t *p) {
     return equality(p);
+}
+
+expr_t *parser_parse(parser_t *p) {
+    return expression(p);
 }

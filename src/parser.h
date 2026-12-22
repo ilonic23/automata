@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 #include <lexer.h>
+#include <expr.h>
 
 typedef struct {
     token_da tokens;
@@ -13,6 +14,6 @@ typedef struct {
 
 void parser_new(parser_t *p, token_da tokens);
 void parser_free(parser_t *p);
-
+expr_t *parser_parse(parser_t *p);
 
 #endif
